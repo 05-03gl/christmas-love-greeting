@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251d">
+  <meta name="description" content="送给最爱的人的圣诞祝福">
+  <title>圣诞快乐，老婆 ❤️</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Noto Serif SC", "Songti SC", Georgia, serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh; margin: 0; overflow: hidden; display: grid; place-items: center;
+      color: #fff8e8; background: radial-gradient(ellipse at 50% 15%, #315343 0, #19382d 38%, #0c211b 100%);
+    }
+    .glow { position: fixed; width: min(80vw, 620px); aspect-ratio: 1; border-radius: 50%; background: #d7ad4d; opacity: .09; filter: blur(80px); }
+    .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .flake { position: absolute; top: -12px; color: #fff; opacity: .8; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translate3d(35px, 110vh, 0) rotate(360deg); } }
+    main { position: relative; z-index: 1; width: min(90vw, 540px); padding: 48px 28px 42px; text-align: center; border: 1px solid #e8ca795c; border-radius: 28px; background: #10251dc9; box-shadow: 0 24px 90px #0006, inset 0 0 45px #e8ca7909; backdrop-filter: blur(8px); }
+    .eyebrow { margin: 0 0 12px; color: #e7c977; font: 600 .78rem/1.5 system-ui, sans-serif; letter-spacing: .3em; }
+    .tree { margin: 0 auto 20px; font-size: clamp(4rem, 18vw, 6rem); line-height: 1.15; filter: drop-shadow(0 0 20px #f4cf67a8); animation: twinkle 2.8s ease-in-out infinite; }
+    @keyframes twinkle { 50% { transform: scale(1.055); filter: drop-shadow(0 0 30px #f4cf67); } }
+    h1 { margin: 0; font-size: clamp(2rem, 9vw, 3.2rem); font-weight: 500; letter-spacing: .08em; }
+    .message { margin: 22px 0 24px; color: #f7e9c9; font-size: clamp(1.2rem, 5vw, 1.65rem); line-height: 1.9; }
+    .message strong { color: #f3d37d; font-weight: 500; }
+    button { border: 1px solid #e7c9779c; border-radius: 999px; padding: 12px 24px; color: #fff8e8; background: #d0a84324; font: 500 1rem system-ui, sans-serif; cursor: pointer; transition: background .2s, transform .2s; }
+    button:hover { background: #d0a8434a; transform: translateY(-2px); }
+    button:focus-visible { outline: 2px solid #f3d37d; outline-offset: 4px; }
+    .heart { display: inline-block; color: #e87569; animation: beat 1s ease-in-out infinite; }
+    @keyframes beat { 50% { transform: scale(1.28); } }
+    .footer { margin: 27px 0 0; color: #d8d0bc99; font: .78rem system-ui, sans-serif; letter-spacing: .12em; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <main>
+    <p class="eyebrow">MERRY CHRISTMAS</p>
+    <div class="tree" aria-hidden="true">🎄</div>
+    <h1>圣诞快乐</h1>
+    <p class="message">老婆，圣诞节快乐，<br><strong>永远爱你哟</strong> <span class="heart" aria-label="爱心">♥</span></p>
+    <button id="wish" type="button">拆开一份祝福 ✨</button>
+    <p class="footer">愿每一个冬天，都有你在身边</p>
+  </main>
+  <script>
+    const snow = document.querySelector('#snow');
+    for (let i = 0; i < 38; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'flake';
+      flake.textContent = Math.random() > 0.6 ? '✦' : '❄';
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.animationDuration = `${7 + Math.random() * 12}s`;
+      flake.style.animationDelay = `${-Math.random() * 18}s`;
+      flake.style.fontSize = `${8 + Math.random() * 12}px`;
+      snow.append(flake);
+    }
+    document.querySelector('#wish').addEventListener('click', (event) => {
+      event.currentTarget.textContent = '今年也要一直幸福下去 ❤️';
+    });
+  </script>
+</body>
+</html>
